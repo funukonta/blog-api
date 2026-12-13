@@ -2,6 +2,8 @@
 
 Bisa dipasang di **Vercel + Upstash Redis**, di **VPS dengan Docker** (paling ringkas), atau di **VPS tanpa Docker** (systemd).
 
+**Ada juga versi Go** di folder [`go/`](go/): satu binary tanpa Node.js (Linux ARM64/ARMv7), perilaku sama persis. Unduh dari halaman Releases; cara jalan di [`go/README.md`](go/README.md).
+
 `blog-api` versi online untuk Pertemuan 9. **Endpoint, kolom, dan pesan error sama persis** dengan `modul8/blog-api`, jadi kode trainee tidak perlu diubah selain alamat API.
 
 Bedanya hanya tempat menyimpan:

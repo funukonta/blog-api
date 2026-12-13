@@ -1,0 +1,16 @@
+# /etc/systemd/system/blog-api.service
+# Binary Go di /opt/blog-api/blog-api, data di /opt/blog-api/data/posts.json.
+[Unit]
+Description=blog-api (Go)
+After=network.target
+
+[Service]
+User=blogapi
+WorkingDirectory=/opt/blog-api
+ExecStart=/opt/blog-api/blog-api
+Environment=PORT=3003
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

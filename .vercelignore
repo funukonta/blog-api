@@ -6,3 +6,4 @@ Dockerfile
 compose.yaml
 .dockerignore
 vps
+go

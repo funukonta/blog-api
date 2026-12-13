@@ -10,3 +10,4 @@ vps
 README.md
 Dockerfile
 compose.yaml
+go
