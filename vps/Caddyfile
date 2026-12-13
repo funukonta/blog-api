@@ -1,0 +1,9 @@
+# /etc/caddy/Caddyfile
+# Ganti api.domainmu.com dengan subdomain yang A record-nya menunjuk ke IP VPS.
+# Caddy otomatis mengambil sertifikat HTTPS (Let's Encrypt).
+api.domainmu.com {
+	request_body {
+		max_size 100KB
+	}
+	reverse_proxy localhost:3000
+}

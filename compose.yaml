@@ -1,0 +1,42 @@
+# Jalankan API saja (VPS sudah punya Nginx/Caddy sendiri):
+#   docker compose up -d --build
+#   -> API di http://127.0.0.1:3000 (hanya dari VPS; arahkan reverse proxy ke sini)
+#
+# Jalankan API + HTTPS otomatis (Caddy di container):
+#   cp .env.example .env    # isi API_DOMAIN
+#   docker compose --profile https up -d --build
+
+services:
+  blog-api:
+    build: .
+    image: blog-api-online:latest
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATA_FILE: /data/posts.json
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    volumes:
+      - blog-api-data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - blog-api
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./vps/Caddyfile.docker:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  blog-api-data:
+  caddy-data:
+  caddy-config:

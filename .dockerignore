@@ -1,0 +1,12 @@
+node_modules
+data/posts.json
+.env
+.env.*
+!.env.example
+.vercel
+.vercelignore
+.gitignore
+vps
+README.md
+Dockerfile
+compose.yaml

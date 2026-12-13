@@ -1,0 +1,8 @@
+# Dipakai oleh service "caddy" di compose.yaml.
+# Domain diambil dari API_DOMAIN di file .env; A record-nya harus menunjuk ke IP VPS.
+{$API_DOMAIN} {
+	request_body {
+		max_size 100KB
+	}
+	reverse_proxy blog-api:3000
+}

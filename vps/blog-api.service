@@ -1,0 +1,17 @@
+# /etc/systemd/system/blog-api.service
+# Menjalankan blog-api terus-menerus, hidup lagi otomatis jika crash atau VPS restart.
+[Unit]
+Description=blog-api (Pertemuan 9)
+After=network.target
+
+[Service]
+User=blogapi
+WorkingDirectory=/opt/blog-api
+ExecStart=/usr/bin/node server.js
+Environment=PORT=3000
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

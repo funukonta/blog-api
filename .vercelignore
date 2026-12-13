@@ -1,0 +1,8 @@
+node_modules
+data/posts.json
+.env*
+.vercel
+Dockerfile
+compose.yaml
+.dockerignore
+vps
